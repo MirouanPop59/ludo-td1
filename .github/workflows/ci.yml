@@ -42,12 +42,11 @@ jobs:
       - name: Valider composer.json
         run: composer validate --strict
 
-      # Adaptez les noms ci-dessous selon la section "scripts" de votre composer.json
-      - name: Vérifier le style de code (PHP-CS-Fixer)
-        run: composer cs-check
+      - name: Vérifier le style de code
+        run: composer cs
 
       - name: Analyse statique (PHPStan)
-        run: composer phpstan
+        run: composer stan
 
       - name: Lints Symfony
         run: composer lint
